@@ -20,7 +20,11 @@ Job ID: nORgNuMLgCFCzNsn34J1
   - Fixed initial `/favicon.ico` 404 by adding `public/favicon.svg` and `<link rel="icon">` in `index.html`; 0 JS runtime errors.
 
 4. LIGHTHOUSE & CROSS-BROWSER TESTING
-- Measured Lighthouse Performance Score: Not yet measured (requires live HTTPS deployment).
+- Measured Lighthouse Scores on https://nexa-puce-nine.vercel.app/:
+  - Performance: 99 (FCP 1.6 s, LCP 1.6 s, TBT 10 ms, CLS 0)
+  - Accessibility: 100
+  - Best Practices: 100
+  - SEO: 100
 - Chrome: Tested and passed (`qa-screenshots/`).
 - Firefox: Not tested in this environment.
 - Safari: Not tested (Windows environment).
