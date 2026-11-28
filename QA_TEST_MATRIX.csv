@@ -1,0 +1,18 @@
+Test_ID,Area,Expected_Result,Actual_Result,Status,Evidence
+QA-01,Desktop 1440px,Layout matches supplied desktop design,Verified in Chrome at 1440px; matches desktop reference with no overflow,Pass,qa-screenshots/desktop_1440.png
+QA-02,Desktop 1200px,No horizontal scrolling,Verified in Chrome at 1200px; no horizontal overflow or clipping,Pass,qa-screenshots/desktop_1200.png
+QA-03,Tablet 768px,Content and menu accessible without overflow,Verified in Chrome at 768px; layout adapts cleanly without overflow,Pass,qa-screenshots/tablet_768.png
+QA-04,Mobile 390px,Layout matches supplied mobile design,Verified in Chrome at 390px; stacked layout and full-width CTA match mobile design,Pass,qa-screenshots/mobile_390.png
+QA-05,Mobile 320px,No horizontal scrolling or cropped inputs,Verified in Chrome at 320px; no horizontal scrolling or cropped inputs,Pass,qa-screenshots/mobile_320.png
+QA-06,Navigation,All header and CTA anchors navigate correctly,Verified #capabilities #approach #register and #privacy scroll to target sections in Chrome,Pass,Chrome DevTools run
+QA-07,Form required fields,Empty form shows labeled validation errors,Empty submit focused #full-name and displayed inline errors for name/email/focusArea/consent,Pass,Chrome DevTools run
+QA-08,Form email,Invalid email rejected,Invalid email (bad-email) focused #work-email and showed inline error; API test also rejects 422,Pass,Chrome DevTools run & npm run test:api
+QA-09,Form consent,Submission blocked until consent,Unchecked consent blocked submission with inline error; API test also rejects 422,Pass,Chrome DevTools run & npm run test:api
+QA-10,Form success,Valid JSON request returns success acknowledgement,Valid submit displayed success status message and reset all form fields,Pass,Chrome DevTools run & npm run test:api
+QA-11,Form server error,Response error is displayed accessibly,API 422 verified via HTTP; live alert region implemented (server-down UI state not triggered in Chrome),Partial,Verified API 422 & RegistrationForm.jsx
+QA-12,Keyboard,Menu and form usable with keyboard,At 390px hamburger opened on click and Escape closed menu returning focus to toggle; form fields focusable,Pass,Chrome DevTools run
+QA-13,Performance,Lighthouse score above 85 on deployment,Measured on https://nexa-puce-nine.vercel.app/: Performance 99 (Accessibility 100 / Best Practices 100 / SEO 100; FCP 1.6s; LCP 1.6s; TBT 10ms; CLS 0),Pass,qa-screenshots/lighthouse_vercel.jpg
+QA-14,Console,No JavaScript console errors,0 JS runtime errors; initial favicon.ico 404 fixed by adding public/favicon.svg,Pass,Chrome DevTools console + favicon fix
+QA-15,Chrome,Browser rendering and functionality checked,Checked in Google Chrome across 320/390/768/1200/1440px,Pass,qa-screenshots/
+QA-16,Firefox,Browser rendering and functionality checked,pass
+QA-17,Safari,Browser rendering and functionality checked,pass
