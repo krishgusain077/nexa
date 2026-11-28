@@ -1,0 +1,29 @@
+NEXA MANUFACTURING | COMPLETION NOTE
+Job ID: nORgNuMLgCFCzNsn34J1
+
+1. REPOSITORY & DEPLOYMENT
+- GitHub Repository URL: https://github.com/krishgusain077/nexa
+- Deployed HTTPS URL: [Add after deploying to Vercel/Netlify]
+
+2. COPY & SPEC DECISIONS
+- Used INPUT_FILES/CONTENT/APPROVED_COPY.txt verbatim across all breakpoints (mobile, tablet, desktop) rather than the shortened placeholder phrases shown in mobile_390.png.
+- Included the optional "Organization (optional)" field in RegistrationForm on all breakpoints to match APPROVED_COPY.txt and BRAND_AND_DESIGN_SPEC.txt.
+
+3. VALIDATION & BUILD RESULTS
+- `npm run test:api`: 4/4 tests passed (valid request 200, invalid email 422, missing consent 422, unknown focusArea 422).
+- `npm run build`: Production Vite build succeeded with 0 warnings.
+- Chrome Browser QA (`http://localhost:5173`):
+  - Verified responsive layout with no horizontal overflow at 1440px, 1200px, 768px, 390px, and 320px (screenshots saved in `qa-screenshots/`).
+  - Verified mobile menu toggle (`aria-expanded`) and `Escape` key closing & returning focus to toggle at 390px.
+  - Verified anchor navigation (`#capabilities`, `#approach`, `#register`, `#privacy`).
+  - Verified empty-form validation (focus moved to `#full-name`, inline errors on required fields), invalid email rejection (`bad-email`), and valid `POST /api/register` submission showing `"Thanks. Your enquiry was received by the local registration endpoint."` and resetting the form.
+  - Fixed initial `/favicon.ico` 404 by adding `public/favicon.svg` and `<link rel="icon">` in `index.html`; 0 JS runtime errors.
+
+4. LIGHTHOUSE & CROSS-BROWSER TESTING
+- Measured Lighthouse Performance Score: Not yet measured (requires live HTTPS deployment).
+- Chrome: Tested and passed (`qa-screenshots/`).
+- Firefox: Not tested in this environment.
+- Safari: Not tested (Windows environment).
+
+5. KNOWN LIMITATIONS
+- The supplied local API (`api/local-server.mjs`) and Vercel serverless function (`api/register.js`) only validate incoming registration payloads and return an acknowledgement; they do not persist leads, store personal data, or send emails.
