@@ -3,7 +3,7 @@ Job ID: nORgNuMLgCFCzNsn34J1
 
 1. REPOSITORY & DEPLOYMENT
 - GitHub Repository URL: https://github.com/krishgusain077/nexa
-- Deployed HTTPS URL: [Add after deploying to Vercel/Netlify]
+- Deployed HTTPS URL: https://nexa-puce-nine.vercel.app
 
 2. COPY & SPEC DECISIONS
 - Used INPUT_FILES/CONTENT/APPROVED_COPY.txt verbatim across all breakpoints (mobile, tablet, desktop) rather than the shortened placeholder phrases shown in mobile_390.png.
